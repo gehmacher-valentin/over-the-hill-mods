@@ -315,11 +315,17 @@ namespace Auftraege
             float fahrzeit = Time.realtimeSinceStartup - _lokalerStart;
             MelonLogger.Msg($"[Aufträge] Statistik ({(Aktiv.Weg ? "Weg" : "querfeldein")}): Luftlinie {Aktiv.DistanzM:F0} m, Route {Aktiv.StreckeM:F0} m, gefahren {_gefahrenM:F0} m, " +
                             $"Fahrzeit {fahrzeit:F0} s von {Aktiv.ZeitS} s, Schnitt {_gefahrenM / Mathf.Max(1, fahrzeit) * 3.6f:F1} km/h");
-            if (Spiel.PebblesGutschreiben(lohn))
+            // Den Host immer benachrichtigen, auch wenn die Gutschrift scheitert – sonst bleibt der Auftrag hängen
+            try
             {
-                Meldung?.Invoke($"{Aktiv.Fracht} abgeliefert ({Ladung:F0} %) – +{lohn} Pebbles");
-                AbrechnungErstellen(lohn, fahrzeit);
+                if (Spiel.PebblesGutschreiben(lohn))
+                {
+                    Meldung?.Invoke($"{Aktiv.Fracht} abgeliefert ({Ladung:F0} %) – +{lohn} Pebbles");
+                    AbrechnungErstellen(lohn, fahrzeit);
+                }
+                else Meldung?.Invoke($"{Aktiv.Fracht} abgeliefert – Gutschrift von {lohn} Pebbles fehlgeschlagen (siehe Log)");
             }
+            catch (Exception e) { MelonLogger.Warning("[Aufträge] Abliefern: " + e.Message); }
             Netz.AnLeiter(Paket(Nachricht.Abgeliefert, w => w.Write(Aktiv.Id)));
         }
 

@@ -205,21 +205,59 @@ namespace Auftraege
         }
 
         /// Pebbles gutschreiben (lokales Inventar des Spielers).
+        /// Aufruf per Reflection: Das Spiel hat die Parameter von AddItem schon geändert (Update 24.11.2026,
+        /// zusätzlich „ProfileSave profile“). Ein fester Aufruf bricht dann mit „Method not found“ ab.
+        /// Gesucht wird AddItem(UInt32 itemId, Int32 count, …); weitere Parameter bekommen ihren Standardwert
+        /// (profile = null, im Test am 7.12.2026 geprüft).
         public static bool PebblesGutschreiben(int menge)
         {
             if (menge <= 0) return false;
             try
             {
                 var m = PlayerInventoryManager.Instance;
-                if (m == null || m.Inventory == null) return false;
-                m.Inventory.AddItem(m.MoneyItemId, menge, false, false);
+                var inv = m?.Inventory;
+                if (inv == null) { MelonLogger.Warning("[Aufträge] Gutschrift fehlgeschlagen: kein Inventar"); return false; }
+                var add = AddItemMethode();
+                if (add == null) { MelonLogger.Warning("[Aufträge] Gutschrift fehlgeschlagen: keine passende AddItem-Methode im Spiel"); return false; }
+
+                var ps = add.GetParameters();
+                var args = new object[ps.Length];
+                args[0] = m.MoneyItemId;
+                args[1] = menge;
+                for (int i = 2; i < ps.Length; i++)
+                    args[i] = ps[i].HasDefaultValue ? ps[i].DefaultValue
+                            : ps[i].ParameterType.IsValueType ? Activator.CreateInstance(ps[i].ParameterType) : null;
+
+                int vorher = inv.GetItemsCount(m.MoneyItemId);
+                add.Invoke(inv, args);
+                int nachher = inv.GetItemsCount(m.MoneyItemId);
+                MelonLogger.Msg($"[Aufträge] Gutschrift +{menge} Pebbles: Kontostand {vorher} -> {nachher}");
+                if (nachher != vorher + menge)
+                    MelonLogger.Warning("[Aufträge] Kontostand hat sich nicht wie erwartet geändert – Spiel-Update?");
                 return true;
             }
             catch (Exception e)
             {
-                MelonLogger.Warning("[Aufträge] Gutschrift fehlgeschlagen: " + e.Message);
+                MelonLogger.Warning("[Aufträge] Gutschrift fehlgeschlagen: " + (e.InnerException?.Message ?? e.Message));
                 return false;
             }
+        }
+
+        static System.Reflection.MethodInfo _addItem;
+        static System.Reflection.MethodInfo AddItemMethode()
+        {
+            if (_addItem != null) return _addItem;
+            _addItem = typeof(PlayerInventory).GetMethods(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)
+                .Where(x => x.Name == "AddItem")
+                .Select(x => (m: x, p: x.GetParameters()))
+                .Where(x => x.p.Length >= 2 && x.p[0].ParameterType == typeof(uint) && x.p[1].ParameterType == typeof(int)
+                            && x.p.Skip(2).All(p => p.HasDefaultValue || !p.ParameterType.IsValueType || p.ParameterType == typeof(bool)))
+                .OrderBy(x => x.p.Length)
+                .Select(x => x.m)
+                .FirstOrDefault();
+            if (_addItem != null)
+                MelonLogger.Msg("[Aufträge] Gutschrift über AddItem(" + string.Join(", ", _addItem.GetParameters().Select(p => p.ParameterType.Name)) + ")");
+            return _addItem;
         }
 
         public static int PebblesKontostand()
