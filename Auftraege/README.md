@@ -40,7 +40,7 @@ Multiplayer = false
 
 ## Installation
 
-MelonLoader 0.7.3 installieren (siehe [Haupt-README](../README.md)), dann `Auftraege.dll` in den Ordner `Mods` legen.
+MelonLoader 0.7.3 installieren (siehe [Haupt-README](../README.md)), dann `Auftraege.dll` in den [`Mods`-Ordner](../README.md#wo-liegt-der-mods-ordner) legen.
 
 ## Bekannte Grenzen
 

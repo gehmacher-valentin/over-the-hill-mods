@@ -10,7 +10,7 @@ Die Mod spiegelt je einen Schäkel vorne und hinten, sodass die Verschraubung **
 
 ## Installation
 
-Du brauchst MelonLoader 0.7.3, die Anleitung steht im [Haupt-README](../README.md). Danach legst du `SymmetrischeSchaekel.dll` in den Ordner `Mods` im Spielverzeichnis.
+Du brauchst MelonLoader 0.7.3, die Anleitung steht im [Haupt-README](../README.md). Danach legst du `SymmetrischeSchaekel.dll` in den [`Mods`-Ordner](../README.md#wo-liegt-der-mods-ordner) im Spielverzeichnis.
 
 ## Technik
 

@@ -13,7 +13,27 @@ Bei den **Transportaufträgen** brauchen im Multiplayer **alle Spieler** die Mod
 ## Installation
 
 > **Du nutzt schon andere Mods für Over the Hill (mit MelonLoader)?**
-> Dann lad einfach die `.dll` herunter und leg sie in den `Mods`-Ordner im Spielordner. Fertig.
+> Dann lad einfach die `.dll` herunter und leg sie in den [`Mods`-Ordner](#wo-liegt-der-mods-ordner) im Spielordner. Fertig.
+
+### Wo liegt der Mods-Ordner?
+
+Der Ordner `Mods` liegt direkt im Spielordner, neben `over the hill.exe`. Am einfachsten kommst du über Steam hin, das geht unter Windows und Linux gleich:
+
+**Rechtsklick auf das Spiel → *Verwalten* → *Lokale Dateien durchsuchen* → Ordner `Mods` öffnen**
+
+Wenn du Steam nicht umgestellt hast, ist das dieser Pfad:
+
+| System | Pfad |
+|---|---|
+| Windows | `C:\Program Files (x86)\Steam\steamapps\common\over the hill\Mods` |
+| Linux / Steam Deck | `~/.local/share/Steam/steamapps/common/over the hill/Mods` |
+| Linux (Steam als Flatpak) | `~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/over the hill/Mods` |
+
+Hast du das Spiel auf einer anderen Festplatte installiert, liegt der Ordner in der Steam-Bibliothek dort, zum Beispiel `D:\SteamLibrary\steamapps\common\over the hill\Mods`.
+
+Unter Linux ist `.local` ein versteckter Ordner. Im Dateimanager blendest du ihn mit **Strg+H** ein (in Dolphin: **Alt+.**).
+
+Es gibt noch keinen Ordner `Mods`? Er entsteht beim ersten Spielstart mit MelonLoader. Du kannst ihn auch selbst anlegen.
 
 ### Windows
 
@@ -29,7 +49,7 @@ Bei den **Transportaufträgen** brauchen im Multiplayer **alle Spieler** die Mod
 **Schritt 2: Mod installieren**
 
 1. Lad die `.dll` der Mod herunter (Link in der Tabelle oben).
-2. Leg sie in den Ordner `Mods` im Spielordner.
+2. Leg sie in den [`Mods`-Ordner](#wo-liegt-der-mods-ordner) im Spielordner.
 3. Starte das Spiel.
 
 **Läuft die Mod?** Beim Start mit MelonLoader geht ein Konsolenfenster auf. Steht dort der Name der Mod (zum Beispiel „Symmetrische Schaekel v1.0.0“), ist sie geladen.
@@ -47,7 +67,7 @@ Hier läuft das Spiel über Proton.
    WINEDLLOVERRIDES="version=n,b" %command%
    ```
 4. Starte das Spiel einmal, damit MelonLoader seine Dateien anlegt. Das dauert ein bis zwei Minuten länger als sonst.
-5. Leg die `.dll` der Mod in den Ordner `Mods` im Spielordner. Falls es den Ordner noch nicht gibt, leg ihn selbst an.
+5. Leg die `.dll` der Mod in den [`Mods`-Ordner](#wo-liegt-der-mods-ordner) im Spielordner. Falls es den Ordner noch nicht gibt, leg ihn selbst an.
 
 ### Deinstallieren
 
