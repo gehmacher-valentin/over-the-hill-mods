@@ -6,9 +6,11 @@ Kleine Mods für [Over the Hill](https://store.steampowered.com/app/2929250/) (F
 |---|---|---|
 | [Symmetrische Schäkel](SymmetrischeSchaekel/) | Die Schäkel sind vorne und hinten spiegelsymmetrisch, die Verschraubung zeigt immer zur Fahrzeugmitte. Die rote Schraube wird grau. | [v1.0.0](../../releases/tag/schaekel-v1.0.0) |
 | [Transportaufträge](Auftraege/) | Frachtaufträge zum Pebbles-Verdienen: beim Mechaniker annehmen, an der Hütte laden, heil abliefern. Im Multiplayer als Konvoi. | [v1.0.1](../../releases/tag/auftraege-v1.0.1) |
+| [HupePebbles](HupePebbles/) | Gibt bei jeder Hupe Pebbles gut (Menge einstellbar). | [v1.0.0](../../releases/tag/hupepebbles-v1.0.0) |
 
 Die **Symmetrischen Schäkel** ändern nur, was du selbst siehst. Mitspieler müssen sie nicht installieren.
 Bei den **Transportaufträgen** brauchen im Multiplayer **alle Spieler** die Mod.
+**HupePebbles** schreibt nur dein eigenes Guthaben gut; Mitspieler müssen sie nicht installieren.
 
 ## Installation
 

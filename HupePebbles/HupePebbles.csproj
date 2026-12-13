@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>HupePebbles</AssemblyName>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <NoWarn>NETSDK1138;CS0618</NoWarn>
+    <SpielOrdner Condition="'$(SpielOrdner)' == ''">/mnt/Games/SteamLibrary/steamapps/common/over the hill</SpielOrdner>
+    <IL>$(SpielOrdner)/MelonLoader/Il2CppAssemblies</IL>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(SpielOrdner)/MelonLoader/net6/MelonLoader.dll" Private="false" />
+    <Reference Include="$(SpielOrdner)/MelonLoader/net6/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(SpielOrdner)/MelonLoader/net6/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(IL)/Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(IL)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(IL)/Unity.InputSystem.dll" Private="false" />
+    <Reference Include="$(IL)/Assembly-CSharp.dll" Private="false" />
+  </ItemGroup>
+</Project>
