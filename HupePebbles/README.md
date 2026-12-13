@@ -1,6 +1,8 @@
 # HupePebbles
 
-Kleine Mod, die dir **bei jedem Hupen Pebbles** auf dein Konto schreibt (Standard: 1 pro Hupe).
+**Wichtig: Diese Mod ist nur zum Testen da.** An sich ist es sonst eine totale Unsinns-Mod — sie schreibt dir bei jedem Hupen Pebbles auf dein Konto (Standard: 1 pro Hupe).
+
+**Wozu?** Nach einem Spiel-Update ist nicht immer klar, ob die Mods noch sauber ins Inventar schreiben. Genau so ein Fall passierte am 24.11.2026: Das Spiel-Update erweiterte `PlayerInventory.AddItem` um einen Parameter, und die Aufträge-Mod (bis v1.0.0) schrieb daraufhin keine Pebbles mehr gut. HupePebbles ist der kleinste denkbare Gutschrift-Test: einmal hupen, dann in `MelonLoader/Latest.log` schauen, ob dort `+1 Pebbles beim Hupen: Kontostand 104 -> 105` steht.
 
 - Gezählt wird der Hupe-**Anfang**: Wenn du die Hupe hältst oder mehrmals hintereinander drückst, wird nur einmal pro Hupe gutgeschrieben.
 - Nur dein **eigenes** Guthaben wird gutgeschrieben (gemessen wird deine lokale Eingabe). Im Multiplayer hören dich die anderen Spieler trotzdem hupen.
