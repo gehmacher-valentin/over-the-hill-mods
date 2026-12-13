@@ -4,7 +4,7 @@
 
 **Wozu?** Nach einem Spiel-Update ist nicht immer klar, ob die Mods noch sauber ins Inventar schreiben. Genau so ein Fall passierte am 24.11.2026: Das Spiel-Update erweiterte `PlayerInventory.AddItem` um einen Parameter, und die Aufträge-Mod (bis v1.0.0) schrieb daraufhin keine Pebbles mehr gut. HupePebbles ist der kleinste denkbare Gutschrift-Test: einmal hupen, dann in `MelonLoader/Latest.log` schauen, ob dort `+1 Pebbles beim Hupen: Kontostand 104 -> 105` steht.
 
-- Gezählt wird der Hupe-**Anfang**: Wenn du die Hupe hältst oder mehrmals hintereinander drückst, wird nur einmal pro Hupe gutgeschrieben.
+- Gezählt wird der Hupe-**Anfang**: Gedrückthalten zählt nur einmal, jedes erneute Drücken schreibt wieder gut.
 - Nur dein **eigenes** Guthaben wird gutgeschrieben (gemessen wird deine lokale Eingabe). Im Multiplayer hören dich die anderen Spieler trotzdem hupen.
 - Keine Tastenbelegung; die Menge lässt sich in den Einstellungen ändern.
 

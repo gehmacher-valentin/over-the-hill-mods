@@ -6,8 +6,9 @@
 // Gutschrift über PlayerInventory.AddItem per Reflection – wie bei den Aufträgen v1.0.1,
 // weil das Spiel-Update vom 24.11.2026 AddItem um "ProfileSave profile" erweitert hat.
 //
-// Kein Harmony, keine Patches, nichts am Spiel verändert – wie die übrigen installierten
-// Mods nur lesend/zugreifend. Ergebnis steht in MelonLoader/Latest.log unter [HupePebbles].
+// Kein Harmony, keine Patches, kein Spielcode verändert. Die Mod liest nur die Hupen-Eingabe
+// und schreibt über die spieleigene AddItem-Methode Pebbles ins Inventar.
+// Ergebnis steht in MelonLoader/Latest.log unter [HupePebbles].
 
 using System;
 using System.Linq;
